@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel Cinematic Universe | Timeline</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+header {
+    height: 75px;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #e62429;
+}
+
+header span {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#timeline {
+    height: calc(100vh - 155px);
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    padding: 45px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(80px) scale(.97);
+    transition: .8s ease;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+}
+
+.era {
+    color: #e62429;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 75px);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.description {
+    max-width: 700px;
+    color: #aaa;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 1000px;
+}
+
+.movie {
+    background: linear-gradient(145deg, #242424, #101010);
+    border: 1px solid #383838;
+    padding: 20px;
+    border-radius: 12px;
+    transition: .3s;
+    min-height: 110px;
+}
+
+.movie:hover {
+    border-color: #e62429;
+    transform: translateY(-6px);
+    background: #252020;
+}
+
+.movie .year {
+    color: #e62429;
+    font-size: 12px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.movie h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.movie small {
+    color: #888;
+    font-size: 11px;
+}
+
+.controls {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-top: 1px solid #333;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #e62429;
+    color: white;
+    padding: 12px 23px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #e62429;
+}
+
+#counter {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.progress {
+    position: fixed;
+    top: 74px;
+    left: 0;
+    height: 3px;
+    background: #e62429;
+    width: 0%;
+    transition: width .5s;
+}
+
+.bg {
+    position: absolute;
+    right: 5%;
+    top: 20%;
+    font-size: clamp(100px, 20vw, 250px);
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+    z-index: -1;
+}
+
+@media(max-width: 650px) {
+    .slide {
+        padding: 25px 6%;
+        overflow-y: auto;
+    }
+
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .movie {
+        padding: 12px;
+    }
+
+    .movie h3 {
+        font-size: 14px;
+    }
+
+    .description {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    header span {
+        display: none;
+    }
+
+    .controls {
+        padding: 0 4%;
+    }
+
+    button {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MARVEL STUDIOS</div>
+    <span>THE COMPLETE MCU JOURNEY</span>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<main id="timeline"></main>
+
+<div class="controls">
+    <button onclick="previousSlide()">← PREVIOUS</button>
+    <div id="counter">01 / 10</div>
+    <button onclick="nextSlide()">NEXT →</button>
+</div>
+
+<script>
+
+const timeline = [
+
+{
+era: "THE BEGINNING",
+title: "The First Avengers",
+description: "The story begins during World War II. Discover the origins of Captain America, the first super soldiers and the early foundations of the Marvel universe.",
+bg: "1940s",
+movies: [
+["1943–1945","Captain America: The First Avenger","Steve Rogers"],
+["1995","Captain Marvel","Carol Danvers"],
+["2010","Iron Man","Tony Stark"],
+["2010","Iron Man 2","Tony Stark"],
+["2010","The Incredible Hulk","Bruce Banner"],
+["2011","Thor","God of Thunder"]
+]
+},
+
+{
+era: "THE RISE OF HEROES",
+title: "The Avengers Assemble",
+description: "Earth's strongest heroes finally unite. Nick Fury's Avengers Initiative becomes reality when Loki threatens the entire planet.",
+bg: "AVENGERS",
+movies: [
+["2012","The Avengers","Battle of New York"],
+["2012","Thor: The Dark World","The Aether"],
+["2013","Iron Man 3","Tony Stark"],
+["2013","Captain America: The Winter Soldier","Hydra"],
+["2014","Guardians of the Galaxy","Cosmic heroes"],
+["2014","Guardians of the Galaxy Vol. 2","The Guardians"]
+]
+},
+
+{
+era: "THE AGE OF ULTRON",
+title: "The Age of Ultron",
+description: "The Avengers face the consequences of their power. New heroes emerge, and the Infinity Stones become increasingly important.",
+bg: "ULTRON",
+movies: [
+["2014","Avengers: Age of Ultron","Ultron"],
+["2015","Ant-Man","Scott Lang"],
+["2016","Captain America: Civil War","Avengers divided"],
+["2016","Black Widow","Natasha Romanoff"],
+["2016","Black Panther","Wakanda"],
+["2016","Spider-Man: Homecoming","Peter Parker"]
+]
+},
+
+{
+era: "THE COSMIC EXPANSION",
+title: "The Infinity War",
+description: "The universe becomes larger than Earth. Powerful cosmic forces, ancient civilizations and the Infinity Stones shape the future.",
+bg: "INFINITY",
+movies: [
+["2016","Doctor Strange","Mystic arts"],
+["2017","Thor: Ragnarok","Asgard"],
+["2017","Ant-Man and the Wasp","Quantum Realm"],
+["2017","Avengers: Infinity War","Thanos"],
+["2018","Avengers: Endgame","The final battle"],
+["2018","Loki – Season 1","Multiverse"]
+]
+},
+
+{
+era: "AFTER THE BLIP",
+title: "A New World",
+description: "Five years after Thanos erased half of all life, the world struggles to recover. New heroes begin to take responsibility.",
+bg: "NEW WORLD",
+movies: [
+["2023","WandaVision","Wanda Maximoff"],
+["2023","The Falcon and the Winter Soldier","New Captain America"],
+["2024","Shang-Chi","Ten Rings"],
+["2024","Eternals","Ancient beings"],
+["2024","Spider-Man: Far From Home","Peter Parker"],
+["2024","Spider-Man: No Way Home","Multiverse"]
+]
+},
+
+{
+era: "THE MULTIVERSE SAGA",
+title: "The Multiverse Opens",
+description: "Reality begins to break apart. Different universes, timelines and versions of familiar heroes start crossing paths.",
+bg: "MULTIVERSE",
+movies: [
+["2024","Doctor Strange in the Multiverse of Madness","Alternate realities"],
+["2024","Hawkeye","Kate Bishop"],
+["2025","Moon Knight","Egyptian mythology"],
+["2025","Black Panther: Wakanda Forever","Wakanda"],
+["2025","She-Hulk: Attorney at Law","Jennifer Walters"],
+["2025","Ms. Marvel","Kamala Khan"]
+]
+},
+
+{
+era: "THE MULTIVERSE EXPANDS",
+title: "New Dimensions",
+description: "The universe continues expanding with new teams, new villains and strange dimensions. The future of the MCU becomes increasingly unpredictable.",
+bg: "VARIANTS",
+movies: [
+["2025","Thor: Love and Thunder","Thor"],
+["2025","Werewolf by Night","Supernatural"],
+["2025","The Guardians of the Galaxy Holiday Special","Guardians"],
+["2026","Ant-Man and the Wasp: Quantumania","Kang"],
+["2026","Guardians of the Galaxy Vol. 3","The Guardians"],
+["2026","Secret Invasion","Nick Fury"]
+]
+},
+
+{
+era: "THE MULTIVERSE CONTINUES",
+title: "The New Generation",
+description: "The MCU introduces new characters and continues exploring the multiverse and its consequences.",
+bg: "NEW HEROES",
+movies: [
+["2026","The Marvels","Captain Marvel"],
+["2026","Loki – Season 2","Time Variance Authority"],
+["2026","What If...?","Alternate universes"],
+["2026","Echo","Maya Lopez"],
+["2026","Deadpool & Wolverine","Multiverse"],
+["2026","Agatha All Along","Agatha Harkness"]
+]
+},
+
+{
+era: "THE NEW AVENGERS ERA",
+title: "The Next Chapter",
+description: "A new generation of heroes takes the spotlight. Different teams and unexpected alliances shape the next stage of the Marvel universe.",
+bg: "THUNDER",
+movies: [
+["2025","Captain America: Brave New World","Sam Wilson"],
+["2025","Daredevil: Born Again","Matt Murdock"],
+["2025","Thunderbolts*","New team"],
+["2025","The Fantastic Four: First Steps","Fantastic Four"]
+]
+},
+
+{
+era: "THE FUTURE",
+title: "The Marvel Legacy",
+description: "The MCU continues to evolve. The future brings new adventures, new realities and the possibility of heroes from different universes coming together.",
+bg: "MARVEL",
+movies: [
+["UPCOMING","Avengers: Doomsday","Upcoming"],
+["UPCOMING","Avengers: Secret Wars","Upcoming"],
+["FUTURE","More Marvel Stories","To be continued"]
+]
+}
+
+];
+
+const container = document.getElementById("timeline");
+
+timeline.forEach((slide, index) => {
+
+    const movies = slide.movies.map(movie => `
+        <div class="movie">
+            <div class="year">${movie[0]}</div>
+            <h3>${movie[1]}</h3>
+            <small>${movie[2]}</small>
+        </div>
+    `).join("");
+
+    container.innerHTML += `
+        <section class="slide ${index === 0 ? "active" : ""}">
+            <div class="bg">${slide.bg}</div>
+            <div class="era">${slide.era}</div>
+            <h1>${slide.title}</h1>
+            <p class="description">${slide.description}</p>
+            <div class="movies">${movies}</div>
+        </section>
+    `;
+});
+
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+    slides[current].classList.remove("active");
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+
+    document.getElementById("counter").innerText =
+        String(current + 1).padStart(2, "0") +
+        " / " + String(slides.length).padStart(2, "0");
+
+    document.getElementById("progress").style.width =
+        ((current + 1) / slides.length * 100) + "%";
+}
+
+function nextSlide() {
+    showSlide(current + 1);
+}
+
+function previousSlide() {
+    showSlide(current - 1);
+}
+
+// Automatic slide movement
+let autoplay = setInterval(nextSlide, 7000);
+
+// Keyboard navigation
+document.addEventListener("keydown", event => {
+    if(event.key === "ArrowRight") nextSlide();
+    if(event.key === "ArrowLeft") previousSlide();
+});
+
+// Pause autoplay when mouse enters timeline
+container.addEventListener("mouseenter", () => {
+    clearInterval(autoplay);
+});
+
+container.addEventListener("mouseleave", () => {
+    clearInterval(autoplay);
+    autoplay = setInterval(nextSlide, 7000);
+});
+
+showSlide(0);
+
+</script>
+
+</body>
+</html>
+
